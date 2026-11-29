@@ -12,7 +12,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden pt-28 pb-16 sm:pt-32"
+      className="relative overflow-hidden pt-24 pb-12 sm:pt-28 sm:pb-14 lg:flex lg:min-h-svh lg:items-center lg:pt-32 lg:pb-16"
     >
       {/* Ambient backdrop */}
       <div className="grid-fade pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
@@ -29,7 +29,7 @@ export function Hero() {
         transition={{ duration: 11, repeat: Infinity, ease: "easeInOut", delay: 1 }}
       />
 
-      <div className="section-shell grid w-full grid-cols-1 items-center gap-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10">
+      <div className="section-shell grid w-full grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10">
         {/* Left: copy */}
         <div>
           <motion.div

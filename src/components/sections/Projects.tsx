@@ -18,7 +18,7 @@ export function Projects() {
   const filtered = filter === "All" ? projects : projects.filter((project) => project.status === filter);
 
   return (
-    <section id="projects" className="scroll-mt-24 py-24 sm:py-28">
+    <section id="projects" className="scroll-mt-24 pt-12 pb-20 sm:pt-16 lg:pt-24 lg:pb-28">
       <div className="section-shell">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading
