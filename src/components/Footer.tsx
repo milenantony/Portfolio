@@ -1,41 +1,49 @@
-import { Github, Linkedin, Mail, Twitter } from "lucide-react";
-import { footerQuote, personalInfo } from "@/lib/data";
+import Link from "next/link";
+import { Github, Linkedin } from "lucide-react";
+import { navItems, personalInfo } from "@/lib/data";
 
-const socialIcons = [
+const quickLinks = navItems.filter(({ href }) =>
+  ["#projects", "#experience", "#contact"].includes(href)
+);
+
+const profiles = [
   { icon: Github, href: personalInfo.socials.github, label: "GitHub" },
   { icon: Linkedin, href: personalInfo.socials.linkedin, label: "LinkedIn" },
-  { icon: Twitter, href: personalInfo.socials.twitter, label: "Twitter / X" },
-  { icon: Mail, href: `mailto:${personalInfo.email}`, label: "Email" },
 ];
+
+const linkClass = "text-sm text-[var(--color-muted)] transition-colors hover:text-[var(--color-ink)] hover:underline";
 
 export function Footer() {
   return (
-    <footer className="border-t border-[var(--color-border)] py-10">
-      <div className="section-shell">
-        <blockquote className="mx-auto max-w-xl text-center font-[family-name:var(--font-display)] text-base italic text-[var(--color-muted)] sm:text-lg">
-          &ldquo;{footerQuote.text}&rdquo;
-        </blockquote>
+    <footer className="border-t border-[var(--color-border)] bg-[var(--color-bg-soft)]">
+      <div className="section-shell py-8 text-center sm:py-10">
+        <p className="mx-auto max-w-3xl text-balance font-[family-name:var(--font-display)] text-xl font-semibold leading-snug tracking-tight sm:text-2xl lg:text-3xl">
+          I believe intelligent software should do more than generate answers.{" "}
+          <span className="text-[var(--color-accent-dim)] dark:text-[var(--color-accent)]">
+            It should solve meaningful problems.
+          </span>
+        </p>
 
-        <div className="mt-8 flex flex-col items-center gap-5 sm:flex-row sm:justify-between">
-          <p className="font-[family-name:var(--font-mono)] text-xs text-[var(--color-muted)]">
-            © {new Date().getFullYear()} {personalInfo.fullName}. All rights reserved.
-          </p>
-
-          <div className="flex items-center gap-2">
-            {socialIcons.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.label}
-                className="grid size-9 place-items-center rounded-full border border-[var(--color-border)] text-[var(--color-muted)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
-              >
-                <social.icon className="size-4" strokeWidth={1.75} />
-              </a>
+        <nav aria-label="Footer quick links" className="mt-5">
+          <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            {quickLinks.map(({ href, label }) => (
+              <li key={href}>
+                <Link href={`/${href}`} className={linkClass}>{label}</Link>
+              </li>
             ))}
-          </div>
-        </div>
+            {profiles.map(({ icon: Icon, href, label }) => (
+              <li key={label}>
+                <a href={href} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1.5 ${linkClass}`}>
+                  <Icon className="size-4" aria-hidden="true" /> {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <p className="mt-4 border-t border-[var(--color-border)] pt-3 text-xs text-[var(--color-muted)]">
+          © {new Date().getFullYear()} {personalInfo.fullName}
+        </p>
       </div>
     </footer>
   );

@@ -1,14 +1,12 @@
 import type { MetadataRoute } from "next";
+import { projects } from "@/lib/data";
+import { isDeployPreview, siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://your-portfolio-domain.example.com";
+  if (!siteUrl || isDeployPreview) return [];
 
   return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
+    { url: siteUrl.href, priority: 1 },
+    ...projects.map(({ slug }) => ({ url: new URL(`/projects/${slug}`, siteUrl).href })),
   ];
 }

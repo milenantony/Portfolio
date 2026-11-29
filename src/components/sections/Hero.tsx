@@ -29,7 +29,7 @@ export function Hero() {
         transition={{ duration: 11, repeat: Infinity, ease: "easeInOut", delay: 1 }}
       />
 
-      <div className="section-shell grid w-full items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
+      <div className="section-shell grid w-full grid-cols-1 items-center gap-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10">
         {/* Left: copy */}
         <div>
           <motion.div
@@ -78,9 +78,11 @@ export function Hero() {
             <span className="inline-flex items-center gap-1.5">
               <MapPin className="size-3.5" /> {personalInfo.location}
             </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Mail className="size-3.5" /> {personalInfo.email}
-            </span>
+            {personalInfo.email && (
+              <span className="inline-flex items-center gap-1.5">
+                <Mail className="size-3.5" /> {personalInfo.email}
+              </span>
+            )}
           </motion.div>
 
           <motion.div

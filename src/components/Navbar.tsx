@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
@@ -8,7 +10,11 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
-  const [activeSection, setActiveSection] = useState("home");
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const [activeSection, setActiveSection] = useState("#home");
+  const selectedSection = isHome ? activeSection : pathname.startsWith("/projects/") ? "#projects" : "";
+  const sectionHref = (hash: string) => isHome ? hash : `/${hash}`;
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -20,6 +26,8 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
+    if (!isHome) return;
+
     const sections = navItems
       .map((item) => document.querySelector(item.href))
       .filter((el): el is Element => Boolean(el));
@@ -37,12 +45,22 @@ export function Navbar() {
 
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, []);
+  }, [isHome]);
 
   useEffect(() => {
-    document.body.style.overflow = isOpen ? "hidden" : "";
+    if (!isOpen) return;
+
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    function closeOnDesktop(event: MediaQueryListEvent) {
+      if (event.matches) setIsOpen(false);
+    }
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    desktop.addEventListener("change", closeOnDesktop);
     return () => {
-      document.body.style.overflow = "";
+      desktop.removeEventListener("change", closeOnDesktop);
+      document.body.style.overflow = previousOverflow;
     };
   }, [isOpen]);
 
@@ -61,27 +79,28 @@ export function Navbar() {
           )}
           aria-label="Primary"
         >
-          <a
-            href="#home"
+          <Link
+            href={sectionHref("#home")}
+            onClick={() => setIsOpen(false)}
             className="flex items-center gap-2 font-[family-name:var(--font-display)] text-base font-semibold tracking-tight"
           >
             <span className="grid size-8 place-items-center rounded-lg bg-[var(--color-accent)] text-sm font-bold text-[#0a0a0a]">
               {personalInfo.initials}
             </span>
             <span className="hidden sm:inline">{personalInfo.fullName}</span>
-          </a>
+          </Link>
 
           <ul className="hidden items-center gap-1 lg:flex">
             {navItems.map((item) => (
               <li key={item.href}>
-                <a
-                  href={item.href}
+                <Link
+                  href={sectionHref(item.href)}
                   className={cn(
                     "relative rounded-full px-3 py-1.5 text-sm font-medium text-[var(--color-muted)] transition-colors hover:text-[var(--color-ink)]",
-                    activeSection === item.href && "text-[var(--color-ink)]"
+                    selectedSection === item.href && "text-[var(--color-ink)]"
                   )}
                 >
-                  {activeSection === item.href && (
+                  {selectedSection === item.href && (
                     <motion.span
                       layoutId="nav-active-pill"
                       className="absolute inset-0 rounded-full bg-[var(--color-bg-soft)]"
@@ -89,19 +108,20 @@ export function Navbar() {
                     />
                   )}
                   <span className="relative">{item.label}</span>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
 
           <div className="flex items-center gap-2">
             <ThemeToggle />
-            <a
-              href="#contact"
+            <Link
+              href={sectionHref("#contact")}
+              onClick={() => setIsOpen(false)}
               className="hidden rounded-full bg-[var(--color-accent)] px-4 py-2 text-sm font-semibold text-[#0a0a0a] transition-transform hover:scale-[1.03] sm:inline-block"
             >
               Let&apos;s talk
-            </a>
+            </Link>
             <button
               type="button"
               className="grid size-9 place-items-center rounded-full border border-[var(--color-border)] lg:hidden"
@@ -124,19 +144,19 @@ export function Navbar() {
             transition={{ duration: 0.22, ease: [0.25, 1, 0.5, 1] }}
             className="section-shell mt-2 lg:hidden"
           >
-            <div className="glass flex flex-col gap-1 rounded-2xl p-3 shadow-lg shadow-black/10">
+            <div className="glass flex max-h-[calc(100dvh-5.5rem)] flex-col gap-1 overflow-y-auto overscroll-contain rounded-2xl p-3 shadow-lg shadow-black/10">
               {navItems.map((item) => (
-                <a
+                <Link
                   key={item.href}
-                  href={item.href}
+                  href={sectionHref(item.href)}
                   onClick={() => setIsOpen(false)}
                   className={cn(
                     "rounded-xl px-3 py-2.5 text-sm font-medium text-[var(--color-muted)] transition-colors hover:bg-[var(--color-bg-soft)] hover:text-[var(--color-ink)]",
-                    activeSection === item.href && "bg-[var(--color-bg-soft)] text-[var(--color-ink)]"
+                    selectedSection === item.href && "bg-[var(--color-bg-soft)] text-[var(--color-ink)]"
                   )}
                 >
                   {item.label}
-                </a>
+                </Link>
               ))}
             </div>
           </motion.div>

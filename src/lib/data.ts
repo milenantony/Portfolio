@@ -9,10 +9,13 @@ export const personalInfo = {
   initials: "MA",
   tagline:
     "Fresher software engineer building reliable backend systems, cloud-native apps, and AI-powered products.",
-  shortBio:
-    "I'm a motivated, fresh-out-of-college software engineer who enjoys turning ambiguous problems into clean, well-tested systems — from REST APIs to retrieval-augmented AI features.",
+  aboutBio: [
+    "I'm Milen Antony, a data science intern who builds with Python. I enjoy making information easier to find, organize, and use.",
+    "With PaperX, I'm building a workflow that brings academic search and AI-assisted summaries together. AgriConnect gave me experience with a different kind of problem: helping farmers maintain produce listings and giving visitors a way to find what’s available.",
+    "I'm looking for opportunities in applied AI and Python backend development, where I can keep building practical software and deepen my engineering skills.",
+  ],
   location: "Kerala, India",
-  email: "milenantony16@example.com",
+  email: "",
   phone: "+91 7356757903",
   roles: [
     "Python Developer",
@@ -21,13 +24,12 @@ export const personalInfo = {
     "AI/ML Engineer",
     "Cloud Enthusiast",
   ],
-  resumeUrl: "/resume-placeholder.pdf",
-  avatarUrl: "/milen.jpg",
+  resumeUrl: "/milen_antony_resume.pdf",
+  avatarUrl: "/milen.webp",
   socials: {
     github: "https://github.com/milenantony",
-    linkedin: "https://linkedin.com/in/yourusername",
-    twitter: "https://twitter.com/yourusername",
-    portfolioRepo: "https://github.com/yourusername/portfolio",
+    linkedin: "https://www.linkedin.com/in/milen-antony",
+    portfolioRepo: "https://github.com/milenantony/portfolio",
   },
 };
 
@@ -59,29 +61,34 @@ export type SkillCategory = {
   label: string;
   description: string;
   skills: string[];
+  image?: string;
 };
 
 export const skillCategories: SkillCategory[] = [
   {
     id: "programming",
+    image: "/skills/programming.webp",
     label: "Programming",
     description: "Core languages I write and think in.",
     skills: ["Python", "Core Java", "JavaScript", "TypeScript", "SQL"],
   },
   {
     id: "backend",
+    image: "/skills/backend.webp",
     label: "Backend",
     description: "Frameworks for building APIs and services.",
-    skills: ["FastAPI", "Django", "Django REST Framework", "Spring Boot", "Spring AI"],
+    skills: ["FastAPI", "Django", "Django REST Framework", "Spring Boot", "Spring AI", "Node.js"],
   },
   {
     id: "frontend",
+    image: "/skills/frontend.webp",
     label: "Frontend",
     description: "Building fast, accessible interfaces.",
     skills: ["React.js", "Next.js", "HTML5", "CSS3", "Tailwind CSS"],
   },
   {
     id: "ai-ml",
+    image: "/skills/ai-ml.webp",
     label: "AI / ML",
     description: "Applied AI and generative tooling.",
     skills: [
@@ -90,22 +97,27 @@ export const skillCategories: SkillCategory[] = [
       "Large Language Models",
       "AI Integrations",
       "RAG Fundamentals",
+      "Codex",
+      "Claude Code",
     ],
   },
   {
     id: "cloud-devops",
+    image: "/skills/cloud-devops.webp",
     label: "Cloud & DevOps",
     description: "Shipping and running software in production.",
     skills: ["AWS", "Docker", "Kubernetes", "Linux", "Git", "GitHub", "CI/CD Fundamentals"],
   },
   {
     id: "databases",
+    image: "/skills/databases.webp",
     label: "Databases",
     description: "Modeling and querying relational data.",
-    skills: ["MySQL", "PostgreSQL"],
+    skills: ["MySQL", "PostgreSQL", "MongoDB"],
   },
   {
     id: "soft-skills",
+    image: "/skills/soft-skills.webp",
     label: "Soft Skills",
     description: "How I work with people and ambiguity.",
     skills: [
@@ -148,149 +160,210 @@ export const techCloud = [
   "LLMs",
   "RAG",
   "Prompt Engineering",
+  "Node.js",
+  "MongoDB",
+  "Codex",
+  "Claude Code",
 ];
 
 export type Project = {
   slug: string;
+  name: string;
   title: string;
+  status: "In Development" | "Completed" | "Proposed";
   description: string;
-  image: string;
-  tech: string[];
   features: string[];
-  githubUrl: string;
-  liveUrl: string;
-  category: "Backend" | "Frontend" | "Cloud" | "AI/ML" | "Full Stack";
+  stack: string[];
+  githubUrl?: string;
+  cover?: { src: string; alt: string };
+  study?: {
+    problem: string;
+    architecture: string[];
+    future: string[];
+  };
 };
 
 export const projects: Project[] = [
   {
-    slug: "ai-chat-application",
-    title: "AI Chat Application",
-    description:
-      "A real-time chat app with an LLM-powered assistant, built on a FastAPI backend and a React front end.",
-    image: "/projects/ai-chat.svg",
-    tech: ["FastAPI", "React", "WebSockets", "OpenAI API", "PostgreSQL"],
+    slug: "paperx",
+    cover: { src: "/projects/paperx-cover.webp", alt: "Blue magnifying glass on a stack of academic papers" },
+    name: "PaperX",
+    title: "AI Research Automation System",
+    status: "In Development",
+    description: "Find, organize, and summarize academic papers with AI assistance.",
     features: [
-      "Streaming AI responses over WebSockets",
-      "Conversation history with PostgreSQL persistence",
-      "Token-aware prompt construction",
+      "Academic paper discovery through arXiv and Semantic Scholar",
+      "Gemini-powered research assistance",
+      "AI-assisted search query refinement",
+      "Research job management",
+      "Paper storage and retrieval",
+      "Research summary generation",
+      "React frontend",
+      "FastAPI backend",
+      "PostgreSQL persistence",
+      "Automated testing"
     ],
-    githubUrl: "https://github.com/yourusername/ai-chat-application",
-    liveUrl: "https://ai-chat-demo.example.com",
-    category: "AI/ML",
+    stack: [
+      "Python",
+      "FastAPI",
+      "React",
+      "PostgreSQL",
+      "Gemini API",
+      "SQLAlchemy",
+      "Pytest"
+    ],
+    study: {
+      problem: "Finding papers across academic indexes and organizing them for review takes time. PaperX brings discovery, storage, and research summaries into one workflow.",
+      architecture: [
+        "React provides the research interface.",
+        "FastAPI handles research requests and integrates with arXiv, Semantic Scholar, and Gemini.",
+        "SQLAlchemy connects the backend to PostgreSQL for persistence."
+      ],
+      future: [
+        "Explore retrieval-augmented generation and vector embeddings.",
+        "Evaluate research-gap analysis and more advanced agent orchestration."
+      ]
+    },
+    githubUrl: "https://github.com/milenantony/ai-research-automation"
   },
   {
-    slug: "django-task-management-api",
-    title: "Django REST Task Management API",
-    description:
-      "A multi-tenant task management API with role-based permissions, built with Django REST Framework.",
-    image: "/projects/task-api.svg",
-    tech: ["Django", "DRF", "PostgreSQL", "JWT", "Docker"],
+    slug: "agriconnect",
+    cover: { src: "/projects/agriconnect-cover.webp", alt: "Wooden crate of tomatoes and leafy greens" },
+    name: "AgriConnect",
+    title: "Farm Produce Marketplace",
+    status: "Completed",
+    description: "A marketplace for farmers to manage produce listings and shoppers to discover them.",
     features: [
-      "Role-based access control for teams and projects",
-      "Filterable, paginated REST endpoints",
-      "Dockerized for one-command local setup",
+      "Produce search and category filtering",
+      "Farmer profiles and product management",
+      "Administrator inventory overview",
+      "Low-stock notifications and broadcast requests"
     ],
-    githubUrl: "https://github.com/yourusername/django-task-api",
-    liveUrl: "https://task-api-demo.example.com",
-    category: "Backend",
+    stack: [
+      "MongoDB",
+      "Express.js",
+      "React",
+      "Node.js",
+      "Socket.IO"
+    ],
+    study: {
+      problem: "Local farmers need a place to publish and update produce listings, while shoppers need a straightforward way to find what is available.",
+      architecture: [
+        "React and Bootstrap provide the marketplace and the farmer and administrator dashboards.",
+        "Express.js and Node.js handle accounts, listings, and inventory requests.",
+        "MongoDB stores application data, and Socket.IO supports real-time notifications."
+      ],
+      future: [
+        "Consider adding automated checks for listing, search, and notification flows."
+      ]
+    },
+    githubUrl: "https://github.com/milenantony/agriconnect-mern-app."
   },
   {
-    slug: "aws-cloud-deployment",
-    title: "AWS Cloud Deployment Project",
-    description:
-      "Infrastructure-as-code deployment of a containerized web app across EC2, RDS, and S3 on AWS.",
-    image: "/projects/aws-deploy.svg",
-    tech: ["AWS", "EC2", "RDS", "S3", "Terraform"],
+    slug: "stepstyle",
+    cover: { src: "/projects/stepstyle-cover.webp", alt: "Charcoal sneaker displayed on a dark plinth" },
+    name: "StepStyle",
+    title: "ML-Powered E-Commerce Platform",
+    status: "Completed",
+    description: "An online storefront with inventory tools and ML-powered security alerts.",
     features: [
-      "Reproducible infra defined with Terraform",
-      "Zero-downtime rolling deployments",
-      "CloudWatch-based monitoring and alerts",
+      "User authentication",
+      "Product browsing",
+      "Shopping cart",
+      "Checkout workflow",
+      "Order tracking",
+      "Inventory management",
+      "Machine learning-based SQL injection detection",
+      "Security alerts",
+      "Administrative analytics"
     ],
-    githubUrl: "https://github.com/yourusername/aws-cloud-deployment",
-    liveUrl: "https://aws-demo.example.com",
-    category: "Cloud",
+    stack: [
+      "Python",
+      "Django",
+      "MySQL",
+      "TensorFlow",
+      "JavaScript",
+      "Bootstrap"
+    ],
+    study: {
+      problem: "An online store needs to support shopping and inventory workflows while helping administrators identify suspicious input.",
+      architecture: [
+        "JavaScript and Bootstrap support the storefront interface.",
+        "Django provides the application backend with MySQL for persistence.",
+        "TensorFlow supports SQL injection detection alongside administrative security alerts."
+      ],
+      future: [
+        "Confirm the roadmap and evaluation criteria for the detection model."
+      ]
+    }
   },
   {
-    slug: "dockerized-fullstack-app",
-    title: "Dockerized Full Stack Application",
-    description:
-      "A full stack e-commerce demo with a Next.js front end and a Django API, fully containerized with Docker Compose.",
-    image: "/projects/docker-fullstack.svg",
-    tech: ["Next.js", "Django", "Docker Compose", "PostgreSQL", "Nginx"],
+    slug: "skillpath",
+    cover: { src: "/projects/skillpath-cover.webp", alt: "Folded paper map with blue route markers" },
+    name: "SkillPath AI",
+    title: "Personalized Career Roadmap Platform",
+    status: "Proposed",
+    description: "A planned AI tool for personalized learning roadmaps and interview preparation.",
     features: [
-      "Single-command local dev environment",
-      "Nginx reverse proxy in front of API and web services",
-      "Shared environment config across services",
+      "Personalized AI learning roadmaps",
+      "Skill-gap analysis",
+      "Curated learning resources",
+      "Interview preparation",
+      "Learning progress tracking",
+      "RAG-based resource recommendations"
     ],
-    githubUrl: "https://github.com/yourusername/dockerized-fullstack-app",
-    liveUrl: "https://fullstack-demo.example.com",
-    category: "Full Stack",
+    stack: [
+      "Python",
+      "FastAPI",
+      "React",
+      "PostgreSQL",
+      "LLMs",
+      "RAG"
+    ]
   },
   {
-    slug: "kubernetes-microservices-demo",
-    title: "Kubernetes Microservices Demo",
-    description:
-      "A small set of cooperating microservices deployed on Kubernetes, demonstrating service discovery and scaling.",
-    image: "/projects/k8s-microservices.svg",
-    tech: ["Kubernetes", "Docker", "FastAPI", "Helm", "Redis"],
+    slug: "techpulse",
+    cover: { src: "/projects/readx-cover.webp", alt: "Folded newspapers under a translucent blue panel" },
+    name: "ReadX",
+    title: "Intelligent Technology News Platform",
+    status: "Proposed",
+    description: "A planned AI tool that curates and summarizes technology news.",
     features: [
-      "Helm charts for repeatable deployments",
-      "Horizontal pod autoscaling under load",
-      "Redis-backed inter-service messaging",
+      "Technology news aggregation",
+      "AI-generated article summaries",
+      "Topic categorization",
+      "Personalized feeds",
+      "Duplicate article detection",
+      "Technology trend analysis"
     ],
-    githubUrl: "https://github.com/yourusername/k8s-microservices-demo",
-    liveUrl: "https://k8s-demo.example.com",
-    category: "Cloud",
+    stack: [
+      "Python",
+      "FastAPI",
+      "React",
+      "PostgreSQL",
+      "LLMs",
+      "NLP"
+    ]
+  }
+];
+
+export const timeline = [
+  {
+    year: "2026",
+    period: "August 2026 – Present",
+    title: "Data Science Intern",
+    organization: "SMEC Technologies",
+    type: "Experience",
+    description: "Developing practical experience in Python, data preprocessing, exploratory data analysis, and machine learning through technical training and project-based learning."
   },
   {
-    slug: "react-nextjs-dashboard",
-    title: "React + Next.js Dashboard",
-    description:
-      "An analytics dashboard with live charts, dark mode, and server-rendered data fetching via the Next.js App Router.",
-    image: "/projects/dashboard.svg",
-    tech: ["Next.js", "React", "TypeScript", "Recharts", "Tailwind CSS"],
-    features: [
-      "Server components for fast first paint",
-      "Composable, reusable chart components",
-      "Fully responsive, keyboard-accessible UI",
-    ],
-    githubUrl: "https://github.com/yourusername/nextjs-dashboard",
-    liveUrl: "https://dashboard-demo.example.com",
-    category: "Frontend",
-  },
-  {
-    slug: "spring-boot-rest-api",
-    title: "Spring Boot REST API",
-    description:
-      "A production-style REST API for inventory management, with layered architecture and integration tests.",
-    image: "/projects/spring-api.svg",
-    tech: ["Spring Boot", "Java", "MySQL", "JUnit", "Maven"],
-    features: [
-      "Layered controller / service / repository design",
-      "Integration tests with an in-memory database",
-      "OpenAPI documentation auto-generated from code",
-    ],
-    githubUrl: "https://github.com/yourusername/spring-boot-rest-api",
-    liveUrl: "https://spring-api-demo.example.com",
-    category: "Backend",
-  },
-  {
-    slug: "ai-document-assistant",
-    title: "AI Document Assistant",
-    description:
-      "An LLM-powered assistant that answers questions over your own documents using retrieval-augmented generation.",
-    image: "/projects/ai-document-assistant.svg",
-    tech: ["Python", "LangChain", "Vector DB", "FastAPI", "React"],
-    features: [
-      "RAG pipeline over uploaded PDFs and docs",
-      "Source-cited answers with page references",
-      "Pluggable LLM provider configuration",
-    ],
-    githubUrl: "https://github.com/yourusername/ai-document-assistant",
-    liveUrl: "https://doc-assistant-demo.example.com",
-    category: "AI/ML",
-  },
+    year: "2024–2026",
+    period: "2024–2026",
+    title: "Master of Computer Applications",
+    organization: "Kristu Jyoti College of Management and Technology",
+    type: "Education",
+    description: "Mahatma Gandhi University"
+  }
 ];
 
 export type Certification = {
@@ -299,164 +372,75 @@ export type Certification = {
   issuer: string;
   date: string;
   category: string;
-  credentialUrl: string;
+  credentialUrl?: string;
 };
 
 export const certifications: Certification[] = [
   {
-    id: "aws-cp",
-    name: "AWS Certified Cloud Practitioner",
-    issuer: "Amazon Web Services",
-    date: "2025",
-    category: "AWS",
-    credentialUrl: "https://www.credly.com/badges/your-credential-id",
+    id: "microsoft-ai-ml",
+    name: "Foundation of AI and Machine Learning",
+    issuer: "Microsoft",
+    date: "Nov 2025",
+    category: "AI / ML",
   },
   {
-    id: "docker-essentials",
-    name: "Docker Essentials: A Developer Introduction",
-    issuer: "IBM / Coursera",
-    date: "2025",
-    category: "Docker",
-    credentialUrl: "https://www.coursera.org/verify/your-credential-id",
+    id: "oracle-oci-data-science",
+    name: "Oracle Cloud Infrastructure 2025 Certified Data Science Professional",
+    issuer: "Oracle",
+    date: "Nov 2025",
+    category: "Data Science",
   },
   {
-    id: "k8s-fundamentals",
-    name: "Kubernetes for Developers",
-    issuer: "Linux Foundation",
-    date: "2025",
-    category: "Kubernetes",
-    credentialUrl: "https://training.linuxfoundation.org/certification/verify/",
+    id: "oracle-vector-search",
+    name: "Oracle AI Vector Search Certified Professional",
+    issuer: "Oracle",
+    date: "Oct 2025",
+    category: "Vector Search",
   },
   {
-    id: "python-pro",
-    name: "Python Professional Certificate",
-    issuer: "Python Institute",
-    date: "2024",
-    category: "Python",
-    credentialUrl: "https://www.credential.net/your-credential-id",
+    id: "oracle-oci-ai-foundations",
+    name: "Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate",
+    issuer: "Oracle",
+    date: "Oct 2025",
+    category: "AI / ML",
   },
+  // {
+  //   id: "oracle-oci-foundations",
+  //   name: "Oracle Cloud Infrastructure 2025 Certified Foundations Associate",
+  //   issuer: "Oracle",
+  //   date: "Oct 2025",
+  //   category: "Cloud",
+  // },
   {
-    id: "react-dev",
-    name: "Meta React Developer Professional Certificate",
-    issuer: "Meta / Coursera",
-    date: "2024",
-    category: "React",
-    credentialUrl: "https://www.coursera.org/verify/professional-cert/your-id",
+    id: "oracle-oci-genai",
+    name: "Oracle Cloud Infrastructure 2025 Certified Generative AI Professional",
+    issuer: "Oracle",
+    date: "Oct 2025",
+    category: "Generative AI",
   },
+  // {
+  //   id: "oracle-data-platform",
+  //   name: "Oracle Data Platform 2025 Certified Foundations Associate",
+  //   issuer: "Oracle",
+  //   date: "Oct 2025",
+  //   category: "Data Platforms",
+  // },
   {
-    id: "genai-fundamentals",
-    name: "Generative AI Fundamentals",
-    issuer: "DeepLearning.AI",
-    date: "2025",
-    category: "AI/ML",
-    credentialUrl: "https://www.deeplearning.ai/certificate/your-id",
-  },
-  {
-    id: "linux-essentials",
-    name: "Linux Essentials",
-    issuer: "Linux Professional Institute",
-    date: "2024",
-    category: "Linux",
-    credentialUrl: "https://lpi.org/verify/your-credential-id",
-  },
-  {
-    id: "sql-databases",
-    name: "SQL for Data Science",
-    issuer: "UC Davis / Coursera",
-    date: "2024",
+    id: "nptel-dbms",
+    name: "Database Management Systems",
+    issuer: "NPTEL",
+    date: "Sep 2025",
     category: "Databases",
-    credentialUrl: "https://www.coursera.org/verify/your-credential-id",
-  },
-];
-
-export const currentlyLearning = [
-  {
-    title: "Advanced AWS",
-    description: "Going deeper on networking, IAM, and cost-optimized architectures.",
-  },
-  {
-    title: "Kubernetes",
-    description: "Operators, custom resources, and production cluster patterns.",
-  },
-  {
-    title: "Spring AI",
-    description: "Wiring LLM-powered features into the Spring ecosystem.",
-  },
-  {
-    title: "Generative AI",
-    description: "Evaluation, fine-tuning basics, and responsible deployment.",
-  },
-  {
-    title: "AI Agents",
-    description: "Tool-using agents and multi-step task orchestration.",
-  },
-  {
-    title: "LLM Applications",
-    description: "Designing reliable products on top of foundation models.",
-  },
-  {
-    title: "Vector Databases",
-    description: "Embeddings, indexing strategies, and retrieval quality.",
-  },
-  {
-    title: "RAG Systems",
-    description: "Chunking, re-ranking, and grounding answers in real sources.",
-  },
-];
-
-export const githubStats = {
-  username: "milenantony",
-  profileUrl: "https://github.com/milenantony",
-  highlights: [
-    { label: "Public Repositories", value: 28 },
-    { label: "Contributions (last year)", value: 540 },
-    { label: "Stars Earned", value: 76 },
-    { label: "Longest Streak (days)", value: 34 },
-  ],
-};
-
-export type BlogPost = {
-  title: string;
-  excerpt: string;
-  date: string;
-  readTime: string;
-  tag: string;
-};
-
-export const blogPosts: BlogPost[] = [
-  {
-    title: "Designing REST APIs that don't fall apart at scale",
-    excerpt:
-      "Notes on pagination, versioning, and error contracts I wish I'd known before my first production API.",
-    date: "Coming soon",
-    readTime: "6 min read",
-    tag: "Backend",
-  },
-  {
-    title: "What RAG actually solves (and what it doesn't)",
-    excerpt:
-      "A practical look at retrieval-augmented generation, grounded in a real document-assistant build.",
-    date: "Coming soon",
-    readTime: "8 min read",
-    tag: "AI/ML",
-  },
-  {
-    title: "From Docker Compose to Kubernetes: a fresher's path",
-    excerpt: "The mental model shift that finally made Kubernetes click for me.",
-    date: "Coming soon",
-    readTime: "5 min read",
-    tag: "Cloud",
   },
 ];
 
 export const navItems = [
   { label: "Home", href: "#home" },
+  { label: "Projects", href: "#projects" },
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
+  { label: "Experience", href: "#experience" },
   { label: "Certifications", href: "#certifications" },
-  { label: "Currently Learning", href: "#learning" },
-  { label: "Blog", href: "#blog" },
   { label: "Contact", href: "#contact" },
 ];
 

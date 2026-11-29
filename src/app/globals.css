@@ -106,13 +106,7 @@ body {
 .section-shell {
   max-width: 1180px;
   margin-inline: auto;
-  padding-inline: 1.5rem;
-}
-
-@media (min-width: 768px) {
-  .section-shell {
-    padding-inline: 2.5rem;
-  }
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
 }
 
 .eyebrow {
@@ -120,6 +114,50 @@ body {
   font-size: 0.8rem;
   letter-spacing: 0.02em;
   color: var(--color-accent);
+}
+
+#main-content > section {
+  --left-glow-position: 32%;
+  --right-glow-position: 66%;
+  --side-glow-opacity: 9%;
+  background-image:
+    radial-gradient(ellipse min(26vw, 24rem) 31% at 0% var(--left-glow-position),
+      color-mix(in srgb, var(--color-accent) var(--side-glow-opacity), transparent), transparent),
+    radial-gradient(ellipse min(26vw, 24rem) 31% at 100% var(--right-glow-position),
+      color-mix(in srgb, var(--color-accent) var(--side-glow-opacity), transparent), transparent);
+}
+
+#main-content > section:nth-of-type(3n + 2) {
+  --left-glow-position: 68%;
+  --right-glow-position: 34%;
+  --side-glow-opacity: 14%;
+}
+
+#main-content > section:nth-of-type(3n) {
+  --left-glow-position: 48%;
+  --right-glow-position: 59%;
+  --side-glow-opacity: 8%;
+}
+
+#main-content > #home {
+  --left-glow-position: 40%;
+  --right-glow-position: 62%;
+  --side-glow-opacity: 16%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skill-tag {
+    animation: skill-bob 5s ease-in-out infinite;
+  }
+
+  .skill-tag:nth-child(3n + 2) { animation-delay: -1.7s; }
+  .skill-tag:nth-child(3n) { animation-delay: -3.3s; }
+
+  @keyframes skill-bob {
+    0%, 100% { translate: 0 0; }
+    25% { translate: 0 -7px; }
+    75% { translate: 0 5px; }
+  }
 }
 
 .grid-fade {
@@ -156,6 +194,39 @@ body {
   opacity: 1;
 }
 
+.project-card {
+  box-shadow:
+    0 2px 5px rgb(17 20 27 / 6%),
+    0 12px 26px -16px rgb(17 20 27 / 36%);
+  transition: box-shadow 0.25s var(--ease-out-quart);
+}
+
+.project-card:is(:hover, :focus-within) {
+  box-shadow:
+    0 4px 10px rgb(17 20 27 / 8%),
+    0 20px 35px -16px rgb(17 20 27 / 38%);
+}
+
+.dark .project-card {
+  box-shadow:
+    0 3px 8px rgb(0 0 0 / 32%),
+    0 16px 32px -18px rgb(0 0 0 / 72%);
+}
+
+.dark .project-card:is(:hover, :focus-within) {
+  box-shadow:
+    0 5px 14px rgb(0 0 0 / 40%),
+    0 22px 40px -16px rgb(0 0 0 / 80%);
+}
+
+.project-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, rgb(7 11 19 / 36%), transparent 55%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -164,5 +235,55 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+.loading-scene {
+  width: 4rem;
+  height: 4rem;
+  perspective: 24rem;
+}
+
+.loading-cube {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform: rotateX(-20deg) rotateY(-35deg);
+  transform-style: preserve-3d;
+  animation: loading-cube-turn 4.8s ease-in-out infinite;
+}
+
+.loading-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 16%, var(--color-bg));
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 600;
+  backface-visibility: hidden;
+}
+
+.loading-face--front { transform: translateZ(2rem); }
+.loading-face--back { transform: rotateY(180deg) translateZ(2rem); }
+.loading-face--right { transform: rotateY(90deg) translateZ(2rem); }
+.loading-face--left { transform: rotateY(-90deg) translateZ(2rem); }
+.loading-face--top { transform: rotateX(90deg) translateZ(2rem); }
+.loading-face--bottom { transform: rotateX(-90deg) translateZ(2rem); }
+
+@keyframes loading-cube-turn {
+  0%, 12% { transform: rotateX(-20deg) rotateY(-30deg); }
+  24%, 36% { transform: rotateX(-20deg) rotateY(-115deg); }
+  48%, 60% { transform: rotateX(-20deg) rotateY(-205deg); }
+  72%, 84% { transform: rotateX(-20deg) rotateY(-295deg); }
+  96%, 100% { transform: rotateX(-20deg) rotateY(-390deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-cube {
+    animation: none;
   }
 }

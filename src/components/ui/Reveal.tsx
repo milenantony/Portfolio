@@ -16,8 +16,8 @@ type RevealProps = {
 const distances: Record<NonNullable<RevealProps["from"]>, { x?: number; y?: number }> = {
   up: { y: 28 },
   down: { y: -28 },
-  left: { x: 28 },
-  right: { x: -28 },
+  left: { x: 12 },
+  right: { x: -12 },
   none: {},
 };
 

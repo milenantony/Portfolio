@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { BackToTop } from "@/components/BackToTop";
 import { personalInfo } from "@/lib/data";
+import { isDeployPreview, siteUrl } from "@/lib/site";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -28,12 +29,11 @@ const jbMono = JetBrains_Mono({
   display: "swap",
 });
 
-const siteUrl = "https://your-portfolio-domain.example.com";
 const siteTitle = `${personalInfo.fullName} — Software Engineer`;
 const siteDescription = personalInfo.tagline;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: siteUrl,
   title: {
     default: siteTitle,
     template: `%s · ${personalInfo.fullName}`,
@@ -57,29 +57,28 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    url: siteUrl,
+    url: siteUrl?.href,
     title: siteTitle,
     description: siteDescription,
     siteName: `${personalInfo.fullName} Portfolio`,
-    images: [
+    images: siteUrl ? [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: siteTitle,
       },
-    ],
+    ] : undefined,
   },
   twitter: {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
-    images: ["/og-image.png"],
-    creator: "@yourusername",
+    images: siteUrl ? ["/og-image.png"] : undefined,
   },
   robots: {
-    index: true,
-    follow: true,
+    index: !isDeployPreview,
+    follow: !isDeployPreview,
   },
 };
 
@@ -100,20 +99,21 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${spaceGrotesk.variable} ${inter.variable} ${jbMono.variable}`}
     >
       <body className="min-h-screen antialiased" suppressHydrationWarning>
         <ThemeProvider>
           <a
-            href="#home"
+            href="#main-content"
             className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[var(--color-accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#0a0a0a]"
           >
             Skip to content
           </a>
           <ScrollProgress />
           <Navbar />
-          <main>{children}</main>
+          <main id="main-content" tabIndex={-1}>{children}</main>
           <Footer />
           <BackToTop />
         </ThemeProvider>

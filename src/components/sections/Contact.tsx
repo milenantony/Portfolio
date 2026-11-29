@@ -12,7 +12,6 @@ import {
   MapPin,
   Phone,
   Send,
-  Twitter,
 } from "lucide-react";
 import { personalInfo } from "@/lib/data";
 import { Reveal } from "@/components/ui/Reveal";
@@ -24,45 +23,43 @@ const contactDetails = [
   { icon: Mail, label: "Email", value: personalInfo.email, href: `mailto:${personalInfo.email}` },
   { icon: Phone, label: "Phone", value: personalInfo.phone, href: `tel:${personalInfo.phone.replace(/\s+/g, "")}` },
   { icon: MapPin, label: "Location", value: personalInfo.location, href: undefined },
-];
+].filter(({ value }) => value);
 
 const socialLinks = [
   { icon: Github, label: "GitHub", href: personalInfo.socials.github },
   { icon: Linkedin, label: "LinkedIn", href: personalInfo.socials.linkedin },
-  { icon: Twitter, label: "Twitter / X", href: personalInfo.socials.twitter },
   { icon: ExternalLink, label: "Portfolio repo", href: personalInfo.socials.portfolioRepo },
 ];
 
 export function Contact() {
   const [status, setStatus] = useState<Status>("idle");
-  const [errorMsg, setErrorMsg] = useState("");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setStatus("submitting");
-    setErrorMsg("");
 
     const form = event.currentTarget;
-    const data = Object.fromEntries(new FormData(form).entries());
+    const data = new URLSearchParams();
+    new FormData(form).forEach((value, key) => {
+      if (typeof value === "string") data.append(key, value);
+    });
 
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch("/__forms.html", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: data,
+        signal: AbortSignal.timeout(15000),
       });
 
-      const json = await res.json();
-
       if (!res.ok) {
-        throw new Error(json.error || "Something went wrong. Please try again.");
+        setStatus("error");
+        return;
       }
 
       setStatus("success");
       form.reset();
-    } catch (err) {
+    } catch {
       setStatus("error");
-      setErrorMsg(err instanceof Error ? err.message : "Something went wrong. Please try again.");
     }
   }
 
@@ -132,14 +129,21 @@ export function Contact() {
           {/* Form */}
           <Reveal from="right" delay={0.1}>
             <form
+              method="POST"
+              action="/__forms.html"
               onSubmit={handleSubmit}
               className="glass space-y-4 rounded-2xl border border-[var(--color-border)] p-6 sm:p-8"
             >
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Field label="Name" name="name" type="text" required placeholder="Jane Doe" />
-                <Field label="Email" name="email" type="email" required placeholder="jane@example.com" />
+              <input type="hidden" name="form-name" value="portfolio-contact" />
+              <div hidden>
+                <label htmlFor="bot-field">Leave this field empty</label>
+                <input id="bot-field" name="bot-field" autoComplete="off" tabIndex={-1} />
               </div>
-              <Field label="Subject" name="subject" type="text" placeholder="Let's collaborate" />
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field label="Name" name="name" type="text" maxLength={100} required placeholder="Jane Doe" />
+                <Field label="Email" name="email" type="email" maxLength={254} required placeholder="jane@example.com" />
+              </div>
+              <Field label="Subject" name="subject" type="text" maxLength={150} placeholder="Let's collaborate" />
               <div>
                 <label htmlFor="message" className="text-xs font-medium text-[var(--color-muted)]">
                   Message
@@ -149,6 +153,7 @@ export function Contact() {
                   name="message"
                   required
                   rows={5}
+                  maxLength={4000}
                   placeholder="Tell me a bit about the role or project..."
                   className="mt-1.5 w-full resize-none rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-soft)]/50 px-4 py-3 text-sm outline-none transition-colors placeholder:text-[var(--color-muted)]/70 focus:border-[var(--color-accent)]"
                 />
@@ -173,12 +178,12 @@ export function Contact() {
               </motion.button>
 
               {status === "success" && (
-                <p className="flex items-center gap-2 text-sm text-[var(--color-success)]">
+                <p role="status" className="flex items-center gap-2 text-sm text-[var(--color-success)]">
                   <CheckCircle2 className="size-4" /> Message sent — thanks for reaching out!
                 </p>
               )}
               {status === "error" && (
-                <p className="text-sm text-red-400">{errorMsg}</p>
+                <p role="alert" className="text-sm text-red-400">The form could not send your message. Please try again or reach out on LinkedIn.</p>
               )}
             </form>
           </Reveal>
@@ -194,12 +199,14 @@ function Field({
   type,
   required,
   placeholder,
+  maxLength,
 }: {
   label: string;
   name: string;
   type: string;
   required?: boolean;
   placeholder?: string;
+  maxLength: number;
 }) {
   return (
     <div>
@@ -212,6 +219,7 @@ function Field({
         type={type}
         required={required}
         placeholder={placeholder}
+        maxLength={maxLength}
         className="mt-1.5 w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-soft)]/50 px-4 py-2.5 text-sm outline-none transition-colors placeholder:text-[var(--color-muted)]/70 focus:border-[var(--color-accent)]"
       />
     </div>
