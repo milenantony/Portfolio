@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { navItems, personalInfo } from "@/lib/data";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { NavbarMark } from "@/components/three/NavbarMark";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
@@ -81,12 +82,11 @@ export function Navbar() {
         >
           <Link
             href={sectionHref("#home")}
+            aria-label={personalInfo.fullName}
             onClick={() => setIsOpen(false)}
             className="flex items-center gap-2 font-[family-name:var(--font-display)] text-base font-semibold tracking-tight"
           >
-            <span className="grid size-8 place-items-center rounded-lg bg-[var(--color-accent)] text-sm font-bold text-[#0a0a0a]">
-              {personalInfo.initials}
-            </span>
+            <NavbarMark initials={personalInfo.initials} />
             <span className="hidden sm:inline">{personalInfo.fullName}</span>
           </Link>
 

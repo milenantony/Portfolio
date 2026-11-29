@@ -26,7 +26,7 @@ export function BackToTop() {
           exit={{ opacity: 0, y: 16, scale: 0.85 }}
           whileHover={{ y: -3 }}
           whileTap={{ scale: 0.92 }}
-          className="glass fixed bottom-6 right-5 z-50 grid size-11 place-items-center rounded-full text-[var(--color-ink)] shadow-lg shadow-black/10 sm:bottom-8 sm:right-8"
+          className="glass fixed bottom-6 left-5 z-50 grid size-11 place-items-center rounded-full text-[var(--color-ink)] shadow-lg shadow-black/10 sm:bottom-8 sm:left-8"
         >
           <ArrowUp className="size-4" strokeWidth={2} />
         </motion.button>

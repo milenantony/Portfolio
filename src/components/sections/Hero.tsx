@@ -3,8 +3,10 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Download, Mail, MapPin } from "lucide-react";
 import Image from "next/image";
+import { TypewriterText } from "@/components/ui/TypewriterText";
 import { personalInfo } from "@/lib/data";
 import { useTypewriter } from "@/lib/useTypewriter";
+import { useTypewriterReveal } from "@/lib/useTypewriterReveal";
 
 export function Hero() {
   const typed = useTypewriter({ words: personalInfo.roles });
@@ -47,18 +49,7 @@ export function Hero() {
             </span>
           </motion.div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.08, ease: [0.25, 1, 0.5, 1] }}
-            className="font-[family-name:var(--font-display)] text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.4rem]"
-          >
-            Hi, I&apos;m {personalInfo.fullName}<span className="hidden whitespace-nowrap lg:inline"> —</span>
-            <br />
-            <span className="text-gradient">I build software</span> that
-            <br />
-            actually ships.
-          </motion.h1>
+          <HeroHeading />
 
           <motion.p
             initial={{ opacity: 0, y: 18 }}
@@ -95,7 +86,7 @@ export function Hero() {
               href="#projects"
               className="group inline-flex items-center gap-2 rounded-full bg-[var(--color-accent)] px-5 py-3 text-sm font-semibold text-[#0a0a0a] transition-transform hover:scale-[1.03]"
             >
-              View Projects
+              Explore My Projects
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
             </a>
             <a
@@ -209,5 +200,36 @@ export function Hero() {
         </motion.div>
       </div>
     </section>
+  );
+}
+
+const intro = `Hi, I'm ${personalInfo.fullName}`;
+const focus = "I build software";
+const connector = " that";
+const closing = "actually ships.";
+const headingLength = intro.length + focus.length + connector.length + closing.length;
+
+function HeroHeading() {
+  const { ref, typedLength } = useTypewriterReveal<HTMLHeadingElement>(headingLength, 2100);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 22 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.65, delay: 0.08, ease: [0.25, 1, 0.5, 1] }}
+    >
+      <h1 ref={ref} className="font-[family-name:var(--font-display)] text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.4rem]">
+        <span className="sr-only">{intro}. {focus}{connector} {closing}</span>
+        <span aria-hidden="true">
+          <TypewriterText text={intro} typedLength={typedLength} />
+          <span className={typedLength >= intro.length ? "hidden whitespace-nowrap lg:inline" : "invisible hidden whitespace-nowrap lg:inline"}> —</span>
+          <br />
+          <TypewriterText text={focus} typedLength={typedLength} start={intro.length} className="text-gradient" />
+          <TypewriterText text={connector} typedLength={typedLength} start={intro.length + focus.length} />
+          <br />
+          <TypewriterText text={closing} typedLength={typedLength} start={intro.length + focus.length + connector.length} />
+        </span>
+      </h1>
+    </motion.div>
   );
 }

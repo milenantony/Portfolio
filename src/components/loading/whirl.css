@@ -1,0 +1,90 @@
+/*!
+ * Whirl's Double Ringed spinner, adapted for this portfolio.
+ * Source: https://github.com/jh3y/whirl/blob/master/src/whirls/double-ringed.scss
+ *
+ * The MIT License (MIT)
+ *
+ * Copyright (c) 2019 Jhey Tompkins (jh3y)
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy of
+ * this software and associated documentation files (the "Software"), to deal in
+ * the Software without restriction, including without limitation the rights to
+ * use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+ * the Software, and to permit persons to whom the Software is furnished to do so,
+ * subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+ * FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+ * COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+ * IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+ * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+.whirl-double-ringed {
+  --whirl-size: 5rem;
+  --whirl-dot: 0.6rem;
+  --whirl-orbit: 2.05rem;
+  position: relative;
+  display: grid;
+  width: var(--whirl-size);
+  height: var(--whirl-size);
+  place-items: center;
+}
+
+.whirl-double-ringed::before,
+.whirl-double-ringed::after {
+  position: absolute;
+  border-radius: 50%;
+  content: "";
+}
+
+.whirl-double-ringed::before {
+  inset: 0;
+  border: 2px solid color-mix(in srgb, var(--color-accent) 48%, transparent);
+}
+
+.whirl-double-ringed::after {
+  inset: calc(50% - var(--whirl-dot) / 2);
+  box-shadow:
+    var(--whirl-orbit) 0 0 var(--color-accent),
+    calc(-1 * var(--whirl-orbit)) 0 0 var(--color-accent-2);
+  animation: portfolio-whirl-spin 1.35s linear infinite;
+}
+
+.whirl-double-ringed--compact {
+  --whirl-size: 1rem;
+  --whirl-dot: 0.18rem;
+  --whirl-orbit: 0.38rem;
+}
+
+.whirl-double-ringed--compact::before {
+  border-width: 1px;
+}
+
+.whirl-double-ringed--navbar {
+  --whirl-size: 2.375rem;
+  --whirl-dot: 0.25rem;
+  --whirl-orbit: 1.0625rem;
+  position: absolute;
+}
+
+.whirl-double-ringed--navbar::before {
+  border-width: 1px;
+}
+
+.whirl-double-ringed--navbar:not(:is([data-fallback="true"] + *))::after {
+  animation-play-state: paused;
+}
+
+@keyframes portfolio-whirl-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whirl-double-ringed::after {
+    animation: none;
+  }
+}

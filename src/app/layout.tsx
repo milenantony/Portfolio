@@ -6,6 +6,8 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { BackToTop } from "@/components/BackToTop";
+import { StartupLoader } from "@/components/loading/StartupLoader";
+import { SectionAmbience } from "@/components/three/SectionAmbience";
 import { personalInfo } from "@/lib/data";
 import { isDeployPreview, siteUrl } from "@/lib/site";
 
@@ -63,10 +65,10 @@ export const metadata: Metadata = {
     siteName: `${personalInfo.fullName} Portfolio`,
     images: siteUrl ? [
       {
-        url: "/og-image.png",
+        url: "/linkedin-preview.png",
         width: 1200,
-        height: 630,
-        alt: siteTitle,
+        height: 627,
+        alt: "Milen Antony | Python Backend & Applied AI",
       },
     ] : undefined,
   },
@@ -74,7 +76,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
-    images: siteUrl ? ["/og-image.png"] : undefined,
+    images: siteUrl ? ["/linkedin-preview.png"] : undefined,
   },
   robots: {
     index: !isDeployPreview,
@@ -105,6 +107,7 @@ export default function RootLayout({
     >
       <body className="min-h-screen antialiased" suppressHydrationWarning>
         <ThemeProvider>
+          <StartupLoader />
           <a
             href="#main-content"
             className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[var(--color-accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#0a0a0a]"
@@ -113,7 +116,10 @@ export default function RootLayout({
           </a>
           <ScrollProgress />
           <Navbar />
-          <main id="main-content" tabIndex={-1}>{children}</main>
+          <main id="main-content" tabIndex={-1}>
+            <SectionAmbience />
+            {children}
+          </main>
           <Footer />
           <BackToTop />
         </ThemeProvider>
