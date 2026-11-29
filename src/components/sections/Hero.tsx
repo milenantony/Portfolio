@@ -53,7 +53,7 @@ export function Hero() {
             transition={{ duration: 0.65, delay: 0.08, ease: [0.25, 1, 0.5, 1] }}
             className="font-[family-name:var(--font-display)] text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.4rem]"
           >
-            Hi, I&apos;m {personalInfo.fullName} —
+            Hi, I&apos;m {personalInfo.fullName}<span className="hidden whitespace-nowrap lg:inline"> —</span>
             <br />
             <span className="text-gradient">I build software</span> that
             <br />
