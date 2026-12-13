@@ -11,7 +11,7 @@ export const personalInfo = {
     "Fresher software engineer building reliable backend systems, cloud-native apps, and AI-powered products.",
   aboutBio: [
     "I'm Milen Antony, a data science intern who builds with Python. I enjoy making information easier to find, organize, and use.",
-    "With PaperX, I'm building a workflow that brings academic search and AI-assisted summaries together. AgriConnect gave me experience with a different kind of problem: helping farmers maintain produce listings and giving visitors a way to find what’s available.",
+    "I built PaperX to bring academic search and AI-assisted summaries together. AgriConnect gave me experience with a different kind of problem: helping farmers maintain produce listings and giving visitors a way to find what’s available.",
     "I'm looking for opportunities in applied AI and Python backend development, where I can keep building practical software and deepen my engineering skills.",
   ],
   location: "Kerala, India",
@@ -98,7 +98,6 @@ export const skillCategories: SkillCategory[] = [
       "AI Integrations",
       "RAG Fundamentals",
       "Codex",
-      "Claude Code",
     ],
   },
   {
@@ -163,7 +162,6 @@ export const techCloud = [
   "Node.js",
   "MongoDB",
   "Codex",
-  "Claude Code",
 ];
 
 export type Project = {
@@ -185,11 +183,39 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "repopulse",
+    cover: { src: "/projects/repopulse-cover.webp", alt: "Graphite dashboard tiles with a violet line chart" },
+    name: "RepoPulse",
+    title: "GitHub Repository Intelligence",
+    status: "Completed",
+    description: "Assess a public GitHub repository before adopting it or contributing, with a health score and recommendations linked to GitHub evidence.",
+    features: [
+      "Repository health scoring and contribution checklists",
+      "Recommendations linked to public GitHub activity",
+      "Guest analysis and saved runs for signed-in users",
+      "Background analysis with progress updates"
+    ],
+    stack: ["Next.js", "Django", "PostgreSQL", "Redis", "Celery", "GitHub MCP", "CrewAI", "Gemini API"],
+    study: {
+      problem: "Evaluating an unfamiliar repository means piecing together evidence from several parts of GitHub. RepoPulse brings that evidence into a single report for prospective users and contributors.",
+      architecture: [
+        "Next.js provides the interface, and Django handles analysis requests and access to saved reports.",
+        "Celery and Redis run signed-in analyses in the background. PostgreSQL stores evidence and reports.",
+        "GitHub MCP supplies public repository evidence for rule-based scoring. CrewAI and Gemini can add findings and recommendations."
+      ],
+      future: [
+        "Add scheduled monitoring to track changes in repository health over time.",
+        "Explore repository Q&A with answers grounded in retrieved project content."
+      ]
+    },
+    githubUrl: "https://github.com/milenantony/RepoPulse"
+  },
+  {
     slug: "paperx",
     cover: { src: "/projects/paperx-cover.webp", alt: "Blue magnifying glass on a stack of academic papers" },
     name: "PaperX",
     title: "AI Research Automation System",
-    status: "In Development",
+    status: "Completed",
     description: "Find, organize, and summarize academic papers with AI assistance.",
     features: [
       "Academic paper discovery through arXiv and Semantic Scholar",
@@ -260,42 +286,19 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/milenantony/agriconnect-mern-app."
   },
   {
-    slug: "stepstyle",
-    cover: { src: "/projects/stepstyle-cover.webp", alt: "Charcoal sneaker displayed on a dark plinth" },
-    name: "StepStyle",
-    title: "ML-Powered E-Commerce Platform",
-    status: "Completed",
-    description: "An online storefront with inventory tools and ML-powered security alerts.",
+    slug: "ragx",
+    cover: { src: "/projects/ragx-cover.webp", alt: "Translucent purple magnifying glass resting on a stack of documents" },
+    name: "RagX",
+    title: "Document Intelligence and Search",
+    status: "Proposed",
+    description: "A planned document workspace for searching PDFs and asking questions with citations that open the original source page.",
     features: [
-      "User authentication",
-      "Product browsing",
-      "Shopping cart",
-      "Checkout workflow",
-      "Order tracking",
-      "Inventory management",
-      "Machine learning-based SQL injection detection",
-      "Security alerts",
-      "Administrative analytics"
+      "PDF uploads and OCR for scanned pages",
+      "Keyword and semantic search across uploaded documents",
+      "Document Q&A with page-level citations",
+      "Saved conversations and workspace access controls"
     ],
-    stack: [
-      "Python",
-      "Django",
-      "MySQL",
-      "TensorFlow",
-      "JavaScript",
-      "Bootstrap"
-    ],
-    study: {
-      problem: "An online store needs to support shopping and inventory workflows while helping administrators identify suspicious input.",
-      architecture: [
-        "JavaScript and Bootstrap support the storefront interface.",
-        "Django provides the application backend with MySQL for persistence.",
-        "TensorFlow supports SQL injection detection alongside administrative security alerts."
-      ],
-      future: [
-        "Confirm the roadmap and evaluation criteria for the detection model."
-      ]
-    }
+    stack: ["React", "FastAPI", "PostgreSQL", "pgvector", "Tesseract", "Gemini API", "Ollama"]
   },
   {
     slug: "skillpath",
@@ -326,24 +329,25 @@ export const projects: Project[] = [
     cover: { src: "/projects/readx-cover.webp", alt: "Folded newspapers under a translucent blue panel" },
     name: "ReadX",
     title: "Intelligent Technology News Platform",
-    status: "Proposed",
-    description: "A planned AI tool that curates and summarizes technology news.",
+    status: "In Development",
+    description: "A technology news reader for developers and computer science students, with source-backed briefs and optional AI article summaries.",
     features: [
-      "Technology news aggregation",
-      "AI-generated article summaries",
-      "Topic categorization",
-      "Personalized feeds",
-      "Duplicate article detection",
-      "Technology trend analysis"
+      "Technology news and source-backed company briefs",
+      "Article search and filters by topic, technology, or publisher",
+      "Discovery of popular GitHub projects and engineering blogs",
+      "Personalized feeds and article bookmarks",
+      "Trends in technology news coverage",
+      "Gemini summaries for eligible articles when configured"
     ],
     stack: [
       "Python",
       "FastAPI",
       "React",
       "PostgreSQL",
-      "LLMs",
-      "NLP"
-    ]
+      "Vite",
+      "Gemini API"
+    ],
+    githubUrl: "https://github.com/milenantony/ReadX"
   }
 ];
 

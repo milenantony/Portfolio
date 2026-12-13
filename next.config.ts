@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: ["192.168.18.151"],
   turbopack: { root: __dirname },
   poweredByHeader: false,
   images: { unoptimized: true },

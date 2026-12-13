@@ -1,6 +1,5 @@
 "use client";
 
-import SiClaudecode from "@icons-pack/react-simple-icons/icons/SiClaudecode";
 import SiDocker from "@icons-pack/react-simple-icons/icons/SiDocker";
 import SiFastapi from "@icons-pack/react-simple-icons/icons/SiFastapi";
 import SiGit from "@icons-pack/react-simple-icons/icons/SiGit";
@@ -23,7 +22,6 @@ const tools = [
   { name: "Git", Icon: SiGit },
   { name: "Docker", Icon: SiDocker },
   { name: "Codex", Icon: Terminal },
-  { name: "Claude Code", Icon: SiClaudecode },
   { name: "Linux", Icon: SiLinux },
   { name: "AWS", Icon: Cloud },
 ];

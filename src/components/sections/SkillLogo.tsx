@@ -21,7 +21,6 @@ import SiMysql from "@icons-pack/react-simple-icons/icons/SiMysql";
 import SiPostgresql from "@icons-pack/react-simple-icons/icons/SiPostgresql";
 import SiNodedotjs from "@icons-pack/react-simple-icons/icons/SiNodedotjs";
 import SiMongodb from "@icons-pack/react-simple-icons/icons/SiMongodb";
-import SiClaudecode from "@icons-pack/react-simple-icons/icons/SiClaudecode";
 import { Brain, Cloud, Code2, Database, MessageSquare, Search, Terminal } from "lucide-react";
 
 const logos: Record<string, React.ElementType> = {
@@ -48,7 +47,6 @@ const logos: Record<string, React.ElementType> = {
   "PostgreSQL": SiPostgresql,
   "Node.js": SiNodedotjs,
   "MongoDB": SiMongodb,
-  "Claude Code": SiClaudecode,
   "SQL": Database,
   "DRF": SiDjango,
   "React.js": SiReact,

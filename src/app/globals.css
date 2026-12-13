@@ -95,6 +95,29 @@ body {
 }
 
 /* ---- Reusable utility classes ---- */
+.about-id-stage {
+  perspective: 850px;
+}
+
+.about-id-card {
+  box-shadow: 0 5px 0 -1px var(--color-border), 0 18px 32px -18px color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-id-card {
+    animation: about-id-turn 5s ease-in-out infinite alternate;
+  }
+
+  .about-id-card[data-paused="true"] {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes about-id-turn {
+  from { transform: rotateY(-22deg); }
+  to { transform: rotateY(22deg); }
+}
+
 .glass {
   background: color-mix(in srgb, var(--color-surface) 70%, transparent);
   backdrop-filter: blur(16px) saturate(140%);
